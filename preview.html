@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<title>For You 🤍</title>
+
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English&family=Homemade+Apple&display=swap" rel="stylesheet" />
+
+<style>
+
+* { box-sizing: border-box; }
+
+body {
+
+  margin: 0;
+
+  background: #fef9f2;
+
+  color: #3b2a1a;
+
+  font-family: 'IM Fell English', serif;
+
+  overflow-x: hidden;
+
+}
+
+.hidden { display: none !important; }
+
+/* Screens */
+
+#envelope-screen, #password-screen, #letter-screen {
+
+  height: 100vh;
+
+  display: flex;
+
+  justify-content: center;
+
+  align-items: center;
+
+  flex-direction: column;
+
+}
+
+/* Intro text */
+
+.intro-text {
+
+  color: #b5884b;
+
+  font-style: italic;
+
+  margin-bottom: 20px;
+
+  opacity: 0;
+
+  animation: whisper 2.5s forwards;
+
+}
+
+@keyframes whisper { to { opacity: 0.8; } }
+
+/* Envelope */
+
+.envelope {
+
+  width: 280px;
+
+  height: 180px;
+
+  position: relative;
+
+  background: #fdf1d6;
+
+  border-radius: 4px;
+
+  box-shadow: inset 0 0 25px rgba(90,60,30,.25), 0 15px 35px rgba(0,0,0,.35);
+
+  cursor: pointer;
+
+  perspective: 1000px;
+
+}
+
+.envelope-flap {
+
+  position: absolute;
+
+  top: 0;
+
+  left: 0;
+
+  width: 100%;
+
+  height: 90px;
+
+  background: linear-gradient(to bottom, #f6e3b6, #e9d39c);
+
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+
+  z-index: 3;
+
+  transform-origin: top center;
+
+  transition: transform 1s ease;
+
+}
+
+.wax-seal {
+
+  width: 60px;
+
+  height: 60px;
+
+  background: #8b0000;
+
+  border-radius: 50%;
+
+  color: #fff;
+
+  font-size: 24px;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  position: absolute;
+
+  top: 60px;
+
+  left: 110px;
+
+  z-index: 4;
+
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+
+}
+
+/* Parchment/Letter */
+
+.parchment {
+
+  background: #f3e6c8;
+
+  padding: 40px;
+
+  border-radius: 4px;
+
+  box-shadow: inset 0 0 30px rgba(0,0,0,0.1), 0 10px 20px rgba(0,0,0,0.2);
+
+  text-align: center;
+
+}
+
+.book {
+
+  position: relative;
+
+  width: 90vw;
+
+  max-width: 450px;
+
+  height: 550px;
+
+}
+
+.page {
+
+  position: absolute;
+
+  width: 100%;
+
+  height: 100%;
+
+  background: #fdf3d9;
+
+  padding: 35px;
+
+  border-radius: 8px;
+
+  box-shadow: inset 0 0 50px rgba(0,0,0,0.1);
+
+  transform-origin: left;
+
+  transition: transform 1.2s ease;
+
+  overflow-y: auto;
+
+}
+
+.handwritten {
+
+  font-family: 'Homemade Apple', cursive;
+
+  font-size: 1.05rem;
+
+  line-height: 1.8;
+
+}
+
+.music-toggle {
+
+  display: inline-block;
+
+  margin: 15px 0;
+
+  font-style: italic;
+
+  color: #b5884b;
+
+  cursor: pointer;
+
+  border-bottom: 1px dashed #b5884b;
+
+}
+
+.flip {
+
+  display: block;
+
+  margin-top: 30px;
+
+  text-align: right;
+
+  cursor: pointer;
+
+  font-style: italic;
+
+  font-family: 'IM Fell English', serif;
+
+  color: #b5884b;
+
+}
+
+/* Fireflies */
+
+.firefly {
+
+  position: fixed;
+
+  width: 4px;
+
+  height: 4px;
+
+  background: #fffacd;
+
+  border-radius: 50%;
+
+  box-shadow: 0 0 8px #fffacd;
+
+  pointer-events: none;
+
+  z-index: 10;
+
+}
+
+/* Atmosphere */
+
+.candle { position: fixed; top: 20px; right: 20px; }
+
+.flame {
+
+  width: 12px; height: 25px; background: orange; border-radius: 50%;
+
+  animation: flicker .1s infinite alternate;
+
+  box-shadow: 0 0 15px orange;
+
+}
+
+@keyframes flicker { from { opacity: 0.8; } to { opacity: 1; } }
+
+input { background: transparent; border: none; border-bottom: 1px solid #3b2a1a; text-align: center; font-family: inherit; font-size: 1.1rem; outline: none; }
+
+button { background: #3b2a1a; color: #fef9f2; border: none; padding: 10px 20px; margin-top: 20px; cursor: pointer; font-family: inherit; }
+
+/* Hidden Spotify */
+
+#spotify-container { height: 0; width: 0; overflow: hidden; position: absolute; }
+
+</style>
+
+</head>
+
+<body>
+
+<div id="envelope-screen">
+
+  <div class="intro-text">open this gently</div>
+
+  <div class="envelope" id="seal">
+
+    <div class="envelope-flap" id="flap"></div>
+
+    <div class="wax-seal">❤</div>
+
+  </div>
+
+</div>
+
+<div id="password-screen" class="hidden">
+
+  <div class="parchment">
+
+    <h2>Say the secret</h2>
+
+    <input type="password" id="password" placeholder="..." />
+
+    <br />
+
+    <button id="unlockBtn">Open</button>
+
+    <p id="error" style="font-size: 0.8rem; color: #8b0000; margin-top: 10px;"></p>
+
+  </div>
+
+</div>
+
+<div id="letter-screen" class="hidden">
+
+  <div class="candle"><div class="flame"></div></div>
+
+  
+
+  <div id="spotify-container">
+
+    <iframe id="spotify-player" src="https://open.spotify.com/embed/track/6VhuS9YpS97Anp9D29ZW1j?utm_source=generator" width="100%" height="80" allow="autoplay; encrypted-media"></iframe>
+
+  </div>
+
+  <div class="book">
+
+    <div class="page handwritten" id="p1">
+
+      <p>Hello, love!</p>
+
+      <div class="music-toggle" id="playMusic">Listen to the invisible string? ♫</div>
+
+      <p>How fortunate, to have a heart that endures. Jurisprudence says the heart has reasons of its own which reason does not know.</p>
+
+      <p>I love you despite reason, against hope, and against all discouragement.</p>
+
+      <span class="flip" onclick="nextPage('p1', 'p2')">Turn the page ➜</span>
+
+    </div>
+
+    <div class="page handwritten hidden" id="p2">
+
+      <p>I love you, that is all there is.</p>
+
+      <p>No matter where time pulls us, there will always be a thin, invisible string leading me back to you.</p>
+
+      <p>Always,<br>Yours.</p>
+
+      <span class="flip" onclick="nextPage('p2', 'p3')">Turn the page ➜</span>
+
+    </div>
+
+    <div class="page hidden" id="p3">
+
+      <div style="text-align: center; padding-top: 20px;">
+
+        <img src="https://upload.wikimedia.org/wikipedia/commons/4/4f/Leucanthemum_vulgare_01.jpg" width="180" style="border-radius: 8px; box-shadow: 0 5px 15px rgba(0,0,0,0.2);">
+
+        <p><i>April - Daisy</i></p>
+
+        <br>
+
+        <img src="https://upload.wikimedia.org/wikipedia/commons/5/56/Carnation_Carnation.jpg" width="180" style="border-radius: 8px; box-shadow: 0 5px 15px rgba(0,0,0,0.2);">
+
+        <p><i>January - Carnation</i></p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+
+// Navigation
+
+const seal = document.getElementById('seal');
+
+const flap = document.getElementById('flap');
+
+const passScreen = document.getElementById('password-screen');
+
+const envScreen = document.getElementById('envelope-screen');
+
+const letterScreen = document.getElementById('letter-screen');
+
+seal.onclick = () => {
+
+  flap.style.transform = 'rotateX(180deg)';
+
+  setTimeout(() => {
+
+    envScreen.classList.add('hidden');
+
+    passScreen.classList.remove('hidden');
+
+  }, 800);
+
+};
+
+document.getElementById('unlockBtn').onclick = () => {
+
+  const pass = document.getElementById('password').value.toLowerCase();
+
+  if(pass === "time will tell") {
+
+    passScreen.classList.add('hidden');
+
+    letterScreen.classList.remove('hidden');
+
+    initFireflies();
+
+  } else {
+
+    document.getElementById('error').innerText = "That isn't the word.";
+
+  }
+
+};
+
+function nextPage(currentId, nextId) {
+
+  const current = document.getElementById(currentId);
+
+  const next = document.getElementById(nextId);
+
+  current.style.transform = "rotateY(-180deg)";
+
+  setTimeout(() => {
+
+    current.classList.add('hidden');
+
+    next.classList.remove('hidden');
+
+  }, 600);
+
+}
+
+// Music Logic
+
+document.getElementById('playMusic').onclick = function() {
+
+  const player = document.getElementById('spotify-player');
+
+  player.src += "&autoplay=1";
+
+  this.innerText = "Playing... ♡";
+
+  this.style.pointerEvents = "none";
+
+};
+
+// Fireflies
+
+function initFireflies() {
+
+  for (let i = 0; i < 15; i++) {
+
+    let f = document.createElement("div");
+
+    f.className = "firefly";
+
+    document.body.appendChild(f);
+
+    moveFirefly(f);
+
+  }
+
+}
+
+function moveFirefly(f) {
+
+  const x = Math.random() * window.innerWidth;
+
+  const y = Math.random() * window.innerHeight;
+
+  const duration = Math.random() * 3000 + 2000;
+
+  
+
+  f.style.transition = `all ${duration}ms ease-in-out`;
+
+  f.style.left = x + "px";
+
+  f.style.top = y + "px";
+
+  
+
+  setTimeout(() => moveFirefly(f), duration);
+
+}
+
+</script>
+
+</body>
+
+</html>
